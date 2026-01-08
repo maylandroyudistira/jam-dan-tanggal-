@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jam & Kalender Digital</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            background: #1a1a1a; 
+            color: white;
+            text-align: center;
+        }
+        .container {
+            border: 2px solid #00d4ff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+        #clock { font-size: 80px; font-weight: bold; margin-bottom: 10px; }
+        #date { font-size: 24px; color: #00d4ff; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="clock">00:00:00</div>
+        <div id="date">Memuat Tanggal...</div>
+    </div>
+
+    <script>
+        function updateDisplay() {
+            const now = new Date();
+            
+            // Format Jam
+            const timeString = now.toLocaleTimeString('id-ID');
+            
+            // Format Tanggal (Contoh: 8 Januari 2026)
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            const dateString = now.toLocaleDateString('id-ID', options);
+
+            document.getElementById('clock').textContent = timeString;
+            document.getElementById('date').textContent = dateString;
+        }
+        
+        setInterval(updateDisplay, 1000);
+        updateDisplay();
+    </script>
+</body>
+</html>
